@@ -81,7 +81,7 @@
           <div class="d-flex align-center mb-1">
             <strong class="text-body-2">{{ t('prov.quote.compare.errorsTitle', { name: errorsFor.name || errorsFor.subscription }) }}</strong>
             <v-spacer />
-            <v-btn icon size="x-small" variant="text" @click="errorsFor = null"><v-icon>mdi-close</v-icon></v-btn>
+            <v-btn icon size="x-small" variant="text" :aria-label="t('common.close')" @click="errorsFor = null"><v-icon>mdi-close</v-icon><v-tooltip activator="parent" location="top"><LjTip :title="t('common.close')" :text="t('prov.tip.closeErrors')" /></v-tooltip></v-btn>
           </div>
           <div v-for="e in errorsFor.errors" :key="e.id" class="cmp-err-row">
             <v-icon size="12" class="me-1 text-medium-emphasis">{{ typeIcon(e.resourceType) }}</v-icon>

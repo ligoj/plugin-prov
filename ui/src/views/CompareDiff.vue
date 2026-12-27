@@ -115,7 +115,7 @@ const loc = (r) => r?.location?.name || r?.price?.location?.name || '—'
   cursor: help;
 }
 .cmp-diff-na {
-  color: rgb(var(--v-theme-warning));
+  color: rgb(var(--v-theme-warning-text, var(--v-theme-warning)));
 }
 </style>
 
@@ -136,7 +136,7 @@ const loc = (r) => r?.location?.name || r?.price?.location?.name || '—'
   opacity: 0.7;
 }
 .cmp-tip .cmp-tip-na {
-  color: rgb(var(--v-theme-warning));
+  color: rgb(var(--v-theme-warning-text, var(--v-theme-warning)));
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -164,7 +164,7 @@ const loc = (r) => r?.location?.name || r?.price?.location?.name || '—'
   opacity: 0.75;
 }
 .cmp-tip .cmp-tip-tbl th.cmp-cs {
-  color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-primary-text, var(--v-theme-primary)));
 }
 .cmp-tip .cmp-tip-tbl td {
   padding: 2px 0.4rem;
@@ -190,7 +190,7 @@ const loc = (r) => r?.location?.name || r?.price?.location?.name || '—'
   min-width: 260px;
 }
 .cmp-tip .cmp-cs {
-  color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-primary-text, var(--v-theme-primary)));
 }
 .cmp-tip .cmp-sum-tbl {
   width: 100%;
@@ -218,7 +218,7 @@ const loc = (r) => r?.location?.name || r?.price?.location?.name || '—'
   align-items: center;
 }
 .cmp-tip .cmp-sum-unm {
-  color: rgb(var(--v-theme-warning));
+  color: rgb(var(--v-theme-warning-text, var(--v-theme-warning)));
   font-weight: 700;
 }
 .cmp-tip .cmp-sum-total td {
@@ -230,6 +230,6 @@ const loc = (r) => r?.location?.name || r?.price?.location?.name || '—'
   align-items: center;
   margin-top: 6px;
   font-size: 0.8em;
-  color: rgb(var(--v-theme-warning));
+  color: rgb(var(--v-theme-warning-text, var(--v-theme-warning)));
 }
 </style>

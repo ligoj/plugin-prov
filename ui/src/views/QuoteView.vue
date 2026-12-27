@@ -2108,7 +2108,7 @@ onMounted(async () => {
  * filtered subtotal, not the whole quote. */
 .q-cost--filtered .q-cost-label,
 .q-cost-filter-ic {
-  color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-primary-text, var(--v-theme-primary)));
 }
 
 .q-cost-filter-ic {
@@ -2117,7 +2117,7 @@ onMounted(async () => {
 }
 
 .q-cost--filtered .q-cost-value {
-  color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-primary-text, var(--v-theme-primary)));
 }
 
 .q-cost-value {
@@ -2256,7 +2256,7 @@ onMounted(async () => {
 }
 :global(.q-tab-tip .q-tab-tip-filtered) {
   font-size: 0.8em;
-  color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-primary-text, var(--v-theme-primary)));
   font-weight: 600;
 }
 

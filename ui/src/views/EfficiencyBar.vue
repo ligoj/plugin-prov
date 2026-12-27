@@ -154,6 +154,6 @@ const pct = (v) => `${Math.round((v || 0) * 100)}%`
   padding-left: 0.8rem;
 }
 .eff-tip .eff-cs-col {
-  color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-primary-text, var(--v-theme-primary)));
 }
 </style>

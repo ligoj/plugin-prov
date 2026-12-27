@@ -62,6 +62,7 @@
           <td>
             <v-btn icon size="x-small" variant="text" class="net-remove" :aria-label="t('common.delete')" @click="remove(i)">
               <v-icon size="16">mdi-delete-outline</v-icon>
+              <v-tooltip activator="parent" location="top"><LjTip :title="t('common.delete')" :text="t('prov.tip.removeLink')" /></v-tooltip>
             </v-btn>
           </td>
         </tr>

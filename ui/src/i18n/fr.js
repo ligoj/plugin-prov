@@ -557,4 +557,7 @@ export default {
   'prov.quote.network.frequency.monthly': 'Mensuelle',
   'prov.quote.network.frequency.yearly': 'Annuelle',
   'prov.quote.network.frequency.custom': 'Toutes les {seconds} s',
+  // Rich tooltips (LjTip of the host)
+  'prov.tip.closeErrors': "Masque les erreurs de ce devis.",
+  'prov.tip.removeLink': "Retire ce lien. Effectif à l'enregistrement.",
 }

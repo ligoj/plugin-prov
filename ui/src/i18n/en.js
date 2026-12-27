@@ -563,4 +563,7 @@ export default {
   'prov.quote.network.frequency.monthly': 'Monthly',
   'prov.quote.network.frequency.yearly': 'Yearly',
   'prov.quote.network.frequency.custom': 'Every {seconds} s',
+  // Rich tooltips (LjTip of the host)
+  'prov.tip.closeErrors': "Hide the errors of this quote.",
+  'prov.tip.removeLink': "Remove this link. It applies when you save.",
 }

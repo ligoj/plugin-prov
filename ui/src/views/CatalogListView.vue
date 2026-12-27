@@ -403,7 +403,7 @@ onBeforeUnmount(stopAllPolling)
 
 .run-pct {
   font-weight: 700;
-  color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-primary-text, var(--v-theme-primary)));
   flex: none;
   /* Stable digit widths: the percentage ticks without wiggling the cell */
   font-variant-numeric: tabular-nums;

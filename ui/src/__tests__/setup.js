@@ -5,6 +5,11 @@
 // those mounts work without extra wiring. Others just exercise the plugin
 // contract (manifest, feature dispatcher, VNode shape).
 import { vi, beforeEach } from 'vitest'
+import { config } from '@vue/test-utils'
+// The host registers its rich tooltip content globally (main.js): plug-in templates use <LjTip> with no import
+import LjTip from '@/components/LjTip.vue'
+
+config.global.components = { ...config.global.components, LjTip }
 
 globalThis.fetch = vi.fn()
 

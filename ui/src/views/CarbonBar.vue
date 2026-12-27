@@ -142,7 +142,7 @@ const pct = (v) => `${Math.round((v || 0) * 100)}%`
   padding: 0 0 2px 0.8rem;
 }
 .carb-tip .carb-cs-col {
-  color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-primary-text, var(--v-theme-primary)));
 }
 .carb-tip .carb-tip-type {
   display: flex;

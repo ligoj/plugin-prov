@@ -342,9 +342,9 @@ defineExpose({ snapshots, label, create, remove, doRestore, askRestore, toggleDi
 .snap-res { font-weight: 500; white-space: nowrap; }
 .snap-detail { font-size: 0.8em; color: rgba(var(--v-theme-on-surface), 0.6); }
 .snap-val { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.snap-add .snap-op, .snap-add .snap-val { color: rgb(var(--v-theme-success)); }
-.snap-del .snap-op, .snap-del .snap-val { color: rgb(var(--v-theme-error)); }
-.snap-chg .snap-op { color: rgb(var(--v-theme-warning)); }
+.snap-add .snap-op, .snap-add .snap-val { color: rgb(var(--v-theme-success-text, var(--v-theme-success))); }
+.snap-del .snap-op, .snap-del .snap-val { color: rgb(var(--v-theme-error-text, var(--v-theme-error))); }
+.snap-chg .snap-op { color: rgb(var(--v-theme-warning-text, var(--v-theme-warning))); }
 .snap-unchanged {
   margin-top: 6px;
   font-size: 0.8em;
