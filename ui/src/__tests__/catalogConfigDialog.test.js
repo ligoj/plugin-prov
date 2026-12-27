@@ -162,7 +162,21 @@ describe('<CatalogConfigDialog>', () => {
     expect(body.properties['service:prov:aws:os']).toBe('')
   })
 
-  it('asks before discarding a changed configuration, the loaded one being no change', async () => {
+  it('asks on the close button before discarding a changed configuration, the loaded one being no change', async () => {
+    globalThis.fetch = vi.fn(() => jsonResponse({ defaultLocation: 'eu-west-1', locations: [IRELAND, PARIS], properties: {} }))
+    vi.spyOn(pluginRegistry, 'get').mockReturnValue(null)
+    mountDialog()
+    await flushPromises()
+
+    wrapper.vm.form.defaultLocation = 'eu-west-3'
+    await flushPromises()
+    document.querySelector('.vmodal-head .x').click()
+    await flushPromises()
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    expect(document.querySelector('.vconfirm')).not.toBeNull()
+  })
+
+  it('discards a changed configuration at once on Cancel', async () => {
     globalThis.fetch = vi.fn(() => jsonResponse({ defaultLocation: 'eu-west-1', locations: [IRELAND, PARIS], properties: {} }))
     vi.spyOn(pluginRegistry, 'get').mockReturnValue(null)
     mountDialog()
@@ -172,7 +186,7 @@ describe('<CatalogConfigDialog>', () => {
     await flushPromises()
     ;[...document.querySelectorAll('.vmodal-foot button')].find((b) => b.textContent.includes('Cancel')).click()
     await flushPromises()
-    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-    expect(document.querySelector('.vconfirm')).not.toBeNull()
+    expect(wrapper.emitted('update:modelValue')).toEqual([[false]])
+    expect(document.querySelector('.vconfirm')).toBeNull()
   })
 })
