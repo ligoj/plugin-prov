@@ -251,7 +251,7 @@ class TerraformUtilsTest extends AbstractServerTest {
 	@Test
 	void toFile() throws IOException {
 		final var classLoader = mock(LigojPluginsClassLoader.class);
-		try (var scope = new ThreadClassLoaderScope(new URLClassLoader(new URL[0], classLoader))) {
+		try (var _ = new ThreadClassLoaderScope(new URLClassLoader(new URL[0], classLoader))) {
 			final var file = Paths.get("");
 			final var entity = new Subscription();
 			entity.setId(15);
