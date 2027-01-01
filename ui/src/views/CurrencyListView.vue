@@ -20,12 +20,12 @@
       v-model:items-per-page="itemsPerPage" @update:options="loadData" @click:row="(_, { item }) => openEdit(item)">
       <!-- "Number of quotes using this currency" is a long label, so the
            header shows an icon only; the full text is the tooltip. The
-           column stays sortable — the slot toggles sort on click and
-           renders the sort indicator, mirroring LigojDataTable's own
-           tooltip-header markup. The header `title` is kept (empty cell
-           text aside) so CSV export still carries a meaningful label. -->
-      <template #header.nbQuotes="{ column, getSortIcon, toggleSort }">
-        <span class="currency-quotes-header" @click="column.sortable && toggleSort?.(column)">
+           column stays sortable — the slot only renders the sort indicator,
+           without any click: the header cell sorts already. The header
+           `title` is kept (empty cell text aside) so CSV export still
+           carries a meaningful label. -->
+      <template #header.nbQuotes="{ column, getSortIcon }">
+        <span class="currency-quotes-header">
           <v-icon size="small">mdi-file-document-multiple-outline</v-icon>
           <v-icon v-if="column.sortable && getSortIcon" :icon="getSortIcon(column)" size="x-small" class="ml-1" />
           <v-tooltip activator="parent" location="top" :text="t('currency.quotes')" />

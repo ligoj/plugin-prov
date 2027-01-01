@@ -4,6 +4,7 @@
 package org.ligoj.app.plugin.prov.currency;
 
 import java.io.IOException;
+import java.util.List;
 
 import jakarta.transaction.Transactional;
 
@@ -57,6 +58,26 @@ class ProvCurrencyResourceTest extends AbstractAppTest {
 		Assertions.assertEquals("USD", result.getData().getFirst().getName());
 		Assertions.assertEquals(1, result.getData().getFirst().getRate());
 		Assertions.assertEquals(1, result.getData().getFirst().getNbQuotes());
+	}
+
+	/**
+	 * USD: rate 1, used by one quote. EURO: rate 0.8, not used.
+	 */
+	@Test
+	void findAllSorted() {
+		resource.create(newCurrency());
+		for (final var column : List.of("rate", "nbQuotes")) {
+			assertSorted(column, "asc", List.of("EURO", "USD"));
+			assertSorted(column, "desc", List.of("USD", "EURO"));
+		}
+	}
+
+	private void assertSorted(final String column, final String direction, final List<String> expected) {
+		final var uriInfo = newUriInfo();
+		uriInfo.getQueryParameters().putSingle("sidx", column);
+		uriInfo.getQueryParameters().putSingle("sord", direction);
+		Assertions.assertEquals(expected, resource.findAll(uriInfo).getData().stream().map(ProvCurrency::getName).toList(),
+				() -> column + " " + direction);
 	}
 
 	@Test

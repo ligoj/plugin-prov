@@ -5,6 +5,7 @@ package org.ligoj.app.plugin.prov.currency;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 
 import jakarta.transaction.Transactional;
@@ -44,6 +45,11 @@ public class ProvCurrencyResource {
 	 */
 	private static final Map<String, String> ORM_COLUMNS = new HashMap<>();
 
+	/**
+	 * Columns sorted without the "lower" function: it does not accept numbers.
+	 */
+	private static final Set<String> CASE_SENSITIVE_COLUMNS = Set.of("rate");
+
 	@Autowired
 	private ProvCurrencyRepository repository;
 
@@ -54,6 +60,8 @@ public class ProvCurrencyResource {
 		ORM_COLUMNS.put("name", "name");
 		ORM_COLUMNS.put("description", "description");
 		ORM_COLUMNS.put("unit", "unit");
+		ORM_COLUMNS.put("rate", "rate");
+		ORM_COLUMNS.put("nbQuotes", "COUNT(q)");
 	}
 
 	/**
@@ -101,7 +109,7 @@ public class ProvCurrencyResource {
 	@Consumes(MediaType.APPLICATION_JSON)
 	public TableItem<CurrencyVo> findAll(@Context final UriInfo uriInfo) {
 		return paginationJson.applyPagination(uriInfo, repository.findAll(DataTableAttributes.getSearch(uriInfo),
-				paginationJson.getPageRequest(uriInfo, ORM_COLUMNS)), Function.identity());
+				paginationJson.getPageRequest(uriInfo, ORM_COLUMNS, CASE_SENSITIVE_COLUMNS)), Function.identity());
 	}
 
 }
