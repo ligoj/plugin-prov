@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import org.ligoj.app.plugin.prov.dao.ProvQuoteSnapshotRepository;
 import org.ligoj.app.plugin.prov.model.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.orm.jpa.JpaObjectRetrievalFailureException;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
@@ -172,5 +173,27 @@ class ProvQuoteSnapshotResourceTest extends AbstractProvResourceTest {
 		final var other = snapshot("mine");
 		final var foreign = getSubscription("mda", ProvResource.SERVICE_KEY);
 		Assertions.assertThrows(EntityNotFoundException.class, () -> snapResource.getDocument(foreign, other));
+		Assertions.assertThrows(EntityNotFoundException.class, () -> snapResource.restore(foreign, other));
+		Assertions.assertThrows(EntityNotFoundException.class, () -> snapResource.delete(foreign, other));
+	}
+
+	@Test
+	void restoreUnknown() {
+		final var before = counts();
+		final var id = snapshot("gone");
+		snapResource.delete(subscription, id);
+		Assertions.assertThrows(JpaObjectRetrievalFailureException.class, () -> snapResource.restore(subscription, id));
+		// Nothing has been wiped
+		Assertions.assertArrayEquals(before, counts());
+	}
+
+	@Test
+	void getDocumentUnreadable() {
+		final var id = snapshot("broken");
+		final var entity = snapRepository.findOneExpected(id);
+		entity.setData("{broken");
+		snapRepository.saveAndFlush(entity);
+		Assertions.assertEquals("snapshot-parse", Assertions
+				.assertThrows(IllegalStateException.class, () -> snapResource.getDocument(subscription, id)).getMessage());
 	}
 }

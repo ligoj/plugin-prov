@@ -27,6 +27,7 @@ import org.ligoj.bootstrap.core.DescribedBean;
 import org.ligoj.bootstrap.core.model.AbstractNamedEntity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import tools.jackson.core.JacksonException;
 import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
@@ -180,9 +181,11 @@ public class ProvQuoteSnapshotResource {
 	@GET
 	@Path("{subscription:\\d+}/snapshot/{id:\\d+}")
 	public JsonNode getDocument(@PathParam("subscription") final int subscription, @PathParam("id") final int id) {
+		// Out of the "try": a snapshot not found must stay a "not found" error
+		final var data = findOwned(subscription, id).getData();
 		try {
-			return MAPPER.readTree(findOwned(subscription, id).getData());
-		} catch (final Exception e) {
+			return MAPPER.readTree(data);
+		} catch (final JacksonException e) {
 			throw new IllegalStateException("snapshot-parse", e);
 		}
 	}
